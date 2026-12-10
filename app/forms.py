@@ -42,3 +42,8 @@ class LoginForm(FlaskForm):
     username = StringField("Username", validators=[DataRequired()])
     password = PasswordField("Password", validators=[DataRequired()])
     submit = SubmitField("Log in")
+
+
+class EmptyForm(FlaskForm):
+    #just a button, so the wishlist and delete forms still get a CSRF token
+    submit = SubmitField("Submit")

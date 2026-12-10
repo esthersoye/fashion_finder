@@ -15,6 +15,14 @@
             €{{ "%.2f"|format(item.price) }}
         </p>
 
+        {% if session.get('user_id') %}
+            <form class="inline-form" method="post"
+                  action="{{ url_for('add_to_wishlist', item_id=item.id) }}">
+                {{ form.hidden_tag() }}
+                {{ form.submit(value="Save to wishlist", class="button") }}
+            </form>
+        {% endif %}
+
         <a class="button" href="{{ url_for('clothing') }}">
             Back to clothing
         </a>
