@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="clothing-item item-details">
+        <p class="brand-name">{{ item.brand }}</p>
+        <h2>{{ item.name }}</h2>
+
+        <p>{{ item.description }}</p>
+
+        <p><strong>Category:</strong> {{ item.category }}</p>
+        <p><strong>Size:</strong> {{ item.size }}</p>
+        <p><strong>Colour:</strong> {{ item.colour }}</p>
+
+        <p class="price">
+            €{{ "%.2f"|format(item.price) }}
+        </p>
+
+        <a class="button" href="{{ url_for('clothing') }}">
+            Back to clothing
+        </a>
+    </div>
+{% endblock %}
