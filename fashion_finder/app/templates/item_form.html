@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="form-card">
+        <h2>{{ title }}</h2>
+
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            {% with field = form.name %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.description %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.price %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.brand %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.category %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.size %}{% include "includes/form_field.html" %}{% endwith %}
+            {% with field = form.colour %}{% include "includes/form_field.html" %}{% endwith %}
+
+            {{ form.submit(class="button") }}
+            <a class="button" href="{{ url_for('admin_items') }}">Cancel</a>
+        </form>
+    </div>
+{% endblock %}
