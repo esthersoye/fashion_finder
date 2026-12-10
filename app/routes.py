@@ -1,8 +1,10 @@
 import os
 import psycopg2
-from flask import abort, render_template, request
+from flask import abort, flash, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 from app import app
-from app.forms import FilterForm
+from app.decorators import login_required
+from app.forms import EmptyForm, FilterForm, LoginForm, RegistrationForm
 
 
 def db_connect():
@@ -139,5 +141,158 @@ def item_details(item_id):
     return render_template(
         "item_details.html",
         title=item["name"],
-        item=item
+        item=item,
+        form=EmptyForm()
     )
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+
+    if form.validate_on_submit():
+        conn = db_connect()
+        cur = conn.cursor()
+
+        cur.execute(
+            "SELECT 1 FROM users WHERE Username = %s OR Email = %s",
+            (form.username.data, form.email.data)
+        )
+        if cur.fetchone():
+            cur.close()
+            conn.close()
+            flash("That username or email is already registered.")
+            return render_template("register.html", title="Register", form=form)
+
+        cur.execute(
+            """INSERT INTO users (Username, Email, PasswordHash)
+            VALUES (%s, %s, %s)""",
+            (form.username.data, form.email.data,
+             generate_password_hash(form.password.data))
+        )
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        flash("Account created. You can now log in.")
+        return redirect(url_for("login"))
+
+    return render_template("register.html", title="Register", form=form)
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        conn = db_connect()
+        cur = conn.cursor()
+        cur.execute(
+            """SELECT UserID, Username, PasswordHash, IsAdmin
+            FROM users WHERE Username = %s""",
+            (form.username.data,)
+        )
+        user = cur.fetchone()
+        cur.close()
+        conn.close()
+
+        #same message for both so it doesn't give away which usernames exist
+        if user is None or not check_password_hash(user[2], form.password.data):
+            flash("Invalid username or password.")
+            return render_template("login.html", title="Log in", form=form)
+
+        session.clear()
+        session["user_id"] = user[0]
+        session["username"] = user[1]
+        session["is_admin"] = user[3]
+
+        flash("Logged in successfully!")
+        return redirect(url_for("clothing"))
+
+    return render_template("login.html", title="Log in", form=form)
+
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash("You have been logged out.")
+    return redirect(url_for("index"))
+
+
+@app.route('/wishlist')
+@login_required
+def wishlist():
+    conn = db_connect()
+    cur = conn.cursor()
+
+    sql = """
+        SELECT i.ItemID, i.ItemName, i.Price, b.BrandName
+        FROM wishlist w
+        JOIN clothing_item i ON w.ItemID = i.ItemID
+        JOIN brand b ON i.BrandID = b.BrandID
+        WHERE w.UserID = %s
+        ORDER BY w.DateAdded DESC
+    """
+    cur.execute(sql, (session["user_id"],))
+    results = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    saved_items = []
+    for row in results:
+        saved_items.append({
+            "id": row[0],
+            "name": row[1],
+            "price": row[2],
+            "brand": row[3]
+        })
+
+    return render_template(
+        "wishlist.html",
+        title="My Wishlist",
+        saved_items=saved_items,
+        form=EmptyForm()
+    )
+
+
+@app.route('/wishlist/add/<int:item_id>', methods=['POST'])
+@login_required
+def add_to_wishlist(item_id):
+    form = EmptyForm()
+
+    if form.validate_on_submit():
+        conn = db_connect()
+        cur = conn.cursor()
+        cur.execute(
+            """INSERT INTO wishlist (UserID, ItemID)
+            VALUES (%s, %s)
+            ON CONFLICT (UserID, ItemID) DO NOTHING""",
+            (session["user_id"], item_id)
+        )
+        conn.commit()
+        cur.close()
+        conn.close()
+        flash("Item saved to your wishlist.")
+
+    return redirect(url_for("item_details", item_id=item_id))
+
+
+@app.route('/wishlist/remove/<int:item_id>', methods=['POST'])
+@login_required
+def remove_from_wishlist(item_id):
+    form = EmptyForm()
+
+    if form.validate_on_submit():
+        conn = db_connect()
+        cur = conn.cursor()
+        cur.execute(
+            "DELETE FROM wishlist WHERE UserID = %s AND ItemID = %s",
+            (session["user_id"], item_id)
+        )
+        conn.commit()
+        cur.close()
+        conn.close()
+        flash("Item removed from your wishlist.")
+
+    return redirect(url_for("wishlist"))
