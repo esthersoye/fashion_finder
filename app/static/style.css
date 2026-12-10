@@ -36,6 +36,11 @@ nav a {
     text-decoration: none;
 }
 
+.nav-user {
+    margin-right: 15px;
+    font-style: italic;
+}
+
 nav a:hover {
     text-decoration: underline;
 }
