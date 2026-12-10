@@ -5,7 +5,7 @@ Built by Esther Aribasoye (R00247121) for INFO8021 DevOps Strategy and Automatio
 
 ## Who it's for
 
-Students and young shoppers (roughly 18 to 30) who shop at trendy and
+Students and young shoppers (roughly 18 to 25) who shop at trendy and
 streetwear brands like Urban Outfitters, House of CB and Oh Polly, and
 want to compare items and stay within a budget.
 
