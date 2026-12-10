@@ -19,7 +19,7 @@
 <body>
     <header>
         <h1>Fashion Finder</h1>
-        <p>Find clothing that matches your style.</p>
+        <p class="tagline">Find clothing that matches your style.</p>
 
         <nav>
             <a href="{{ url_for('index') }}">Home</a>
@@ -28,6 +28,16 @@
     </header>
 
     <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
 

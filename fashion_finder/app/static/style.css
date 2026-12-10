@@ -1,29 +1,65 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #fff9f7;
-    color: #333;
+    background-color: #f4f9ff;
+    color: #243b53;
     margin: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 40px);
 }
 
 header, footer {
-    background-color: #f5dce5;
+    background-color: #d6eaff;
     padding: 15px;
 }
 
-nav a {
-    color: #713b50;
-    margin-right: 15px;
+header {
+    border-bottom: 4px solid #205493;
+    text-align: center;
 }
 
-h1, h2, h3 {
-    color: #713b50;
+header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    margin: 10px 0 0;
+}
+
+.tagline {
+    font-style: italic;
+    margin-top: 5px;
+}
+
+nav a {
+    color: #205493;
+    margin-right: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+    color: #205493;
+}
+
+h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
 }
 
 main {
     padding: 15px 0;
+    flex: 1;
 }
 
-.clothing-list {
+footer {
+    text-align: center;
+    font-size: 14px;
+}
+
+
+.clothing-list, .info-cards {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -31,17 +67,140 @@ main {
 
 .clothing-item, .about {
     background-color: white;
-    border: 1px solid #d8bdc7;
+    border: 1px solid #a9ccec;
+    border-radius: 6px;
     padding: 15px;
+}
+
+.clothing-item {
+    width: 250px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.info-cards .about {
+    flex: 1;
+    min-width: 200px;
+}
+
+.hero {
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+.brand-name {
+    color: #5b7a99;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .price {
     font-weight: bold;
 }
 
-.button {
+
+.button, button, input[type="submit"] {
     display: inline-block;
-    background-color: #f5dce5;
-    color: #713b50;
+    background-color: #d6eaff;
+    color: #205493;
+    border: 1px solid #205493;
     padding: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.button:hover, button:hover, input[type="submit"]:hover {
+    background-color: #b8d9f7;
+}
+
+.button-danger {
+    border-color: #a3333d;
+    color: #a3333d;
+    background-color: #fdecee;
+}
+
+.inline-form {
+    display: inline;
+}
+
+
+.filter-form, .form-card {
+    background-color: white;
+    border: 1px solid #a9ccec;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.form-card {
+    max-width: 450px;
+}
+
+.form-field {
+    margin-bottom: 12px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], select, textarea {
+    padding: 8px;
+    border: 1px solid #a9ccec;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-form .form-field {
+    margin-bottom: 0;
+    min-width: 160px;
+}
+
+.error {
+    color: #a3333d;
+    font-size: 13px;
+}
+
+
+.flash-messages {
+    list-style: none;
+    padding: 0;
+}
+
+.flash-messages li {
+    background-color: #fff8e1;
+    border-left: 4px solid #205493;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.admin-table th, .admin-table td {
+    border: 1px solid #a9ccec;
+    padding: 8px;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: #d6eaff;
 }
