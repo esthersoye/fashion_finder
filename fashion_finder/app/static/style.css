@@ -36,6 +36,11 @@ nav a {
     text-decoration: none;
 }
 
+.nav-user {
+    margin-right: 15px;
+    font-style: italic;
+}
+
 nav a:hover {
     text-decoration: underline;
 }
@@ -76,6 +81,11 @@ footer {
     width: 250px;
     max-width: 100%;
     box-sizing: border-box;
+}
+
+.clothing-item.item-details {
+    width: auto;
+    max-width: 500px;
 }
 
 .info-cards .about {
@@ -161,6 +171,7 @@ input[type="number"], select, textarea {
     border: 1px solid #a9ccec;
     border-radius: 4px;
     font-size: 14px;
+    font-family: inherit;
     width: 100%;
     box-sizing: border-box;
 }
