@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import DecimalField, PasswordField, SelectField, StringField, SubmitField
+from wtforms import DecimalField, PasswordField, SelectField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, EqualTo, Length, NumberRange, Optional, Regexp
 
 
@@ -47,3 +47,18 @@ class LoginForm(FlaskForm):
 class EmptyForm(FlaskForm):
     #just a button, so the wishlist and delete forms still get a CSRF token
     submit = SubmitField("Submit")
+
+
+class ItemForm(FlaskForm):
+    name = StringField("Item name", validators=[DataRequired(), Length(max=150)])
+    description = TextAreaField("Description", validators=[Optional(), Length(max=255)])
+    price = DecimalField(
+        "Price (€)",
+        places=2,
+        validators=[DataRequired(), NumberRange(min=0, message="Price cannot be negative.")]
+    )
+    brand = SelectField("Brand", coerce=int)
+    category = SelectField("Category", coerce=int)
+    size = SelectField("Size", coerce=int)
+    colour = SelectField("Colour", coerce=int)
+    submit = SubmitField("Save item")

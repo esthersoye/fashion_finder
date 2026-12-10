@@ -23,7 +23,20 @@
 
         <nav>
             <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('clothing') }}">Browse Clothing</a>
             <a href="{{ url_for('about') }}">About Us</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('wishlist') }}">My Wishlist</a>
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin_items') }}">Manage Clothing</a>
+                {% endif %}
+                <span class="nav-user">Hi, {{ session.get('username') }}</span>
+                <a href="{{ url_for('logout') }}">Log out</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Log in</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
         </nav>
     </header>
 
