@@ -63,23 +63,6 @@ Each feature was built on its own branch and merged into `main` with a pull requ
 - feature-3-wishlist
 - feature-4-manage-clothing
 
-## Folder structure
-
-```
-.github/workflows/ci.yml
-fashion_finder/
-    app/             routes, forms, templates and CSS
-    database/        create_tables.sql, setup scripts and CSV data
-    tests/           one test file per feature
-    config.py
-    fashion_finder.py
-    Dockerfile
-    docker-compose.yml
-    requirements.txt
-    setup.bat
-README.md
-```
-
 ## Sample data
 
 The clothing items and prices are fictional sample data created with help from ChatGPT. The brand names are real but the products are not.
