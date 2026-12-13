@@ -58,19 +58,6 @@ Each feature was built on its own branch and merged into `main`:
 `feature-1-browse-filter`, `feature-2-user-accounts`,
 `feature-3-wishlist` and `feature-4-manage-clothing`.
 
-## Folder structure
-
-    fashion_finder/
-    ├── app/            routes, forms, templates and CSS
-    ├── database/       SQL, setup scripts and CSV data
-    ├── tests/          pytest tests
-    ├── config.py
-    ├── fashion_finder.py
-    ├── Dockerfile
-    ├── docker-compose.yml
-    ├── requirements.txt
-    └── setup.bat
-
 ## Sample data
 
 The clothing items and prices are fictional sample data created with
