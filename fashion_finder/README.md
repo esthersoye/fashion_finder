@@ -56,7 +56,7 @@ Add a `.env` file with `DB_USER`, `DB_PASSWORD` and `DATABASE`
 
 Each feature was built on its own branch and merged into `main`:
 `feature-1-browse-filter`, `feature-2-user-accounts`,
-`feature-3-wishlist` and `feature-4-admin-manage-items`.
+`feature-3-wishlist` and `feature-4-manage-clothing`.
 
 ## Folder structure
 
